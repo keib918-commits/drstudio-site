@@ -51,6 +51,7 @@ Request form query parameters (used by `/start/` and `/pricing/` links): `p=A-1,
 - CSS (whenever new Tailwind classes are used in HTML or JS), from this folder:
   `node "C:\dev\beurs-platform\node_modules\tailwindcss\lib\cli.js" -c tailwind.config.js -i src/input.css -o assets/css/site.css --minify`
   (or `npx tailwindcss@3 ...` with the same arguments), then `python tools/version_assets.py`.
+- Home label rules (2026-12-01): `body.home` scopes them. Hangul labels get no tracking and at least 12px; a Latin-only label keeps its tracking with class `lat`, and the Latin part of a mixed label is wrapped in `<span class="lat-in">`. Links use `.btn` / `.tlink`, arrows are `<span class="ico-ar">` (add `ico-ar--down` for a jump inside the page), not the arrow glyph.
 - Cache busting: GitHub Pages lets browsers cache files for 10 minutes. After changing any CSS / JS / JSON file run `python tools/version_assets.py`
   so the pages point at the new `?v=` hash. Classes built in JS strings must be complete literal class names so Tailwind can find them.
 - Local preview: `python -m http.server 8791 --bind 127.0.0.1` in this folder, then open http://127.0.0.1:8791/ (the YouTube player and the JSON

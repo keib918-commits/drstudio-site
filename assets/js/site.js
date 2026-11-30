@@ -48,7 +48,7 @@
       'price.t3': '만들수록 쌓이는 제작 자산', 'price.d3': '광고 22편을 만들며 쌓은 인물·세트·목소리·연출 틀을 다음 영상에 다시 씁니다. 편수가 늘수록 더 빠르고 고른 품질로 나옵니다. 광고 한 편을 8개 언어로 현지화한 것도 같은 방식입니다.',
       'price.t4': '상담과 보고까지 공정 안에', 'price.d4': '의뢰서의 AI 도우미가 상담을 대신하고, 진행 현황 페이지가 보고를 대신합니다. 포맷을 세 가지로 표준화해 여러 편을 동시에 진행해도 품질이 흔들리지 않습니다.',
       'price.t5': '직접 검증한 공정',
-      'lp.label': '02 / Products · 02 랜딩 페이지',
+      'lp.label': '<span class="lat-in">02 / Products ·</span> 02 랜딩 페이지',
       'lp.title': '광고에서 결제까지, 랜딩 페이지도 만듭니다',
       'lp.lead': '광고를 보고 들어온 고객이 결제까지 가도록, 광고와 이어지는 랜딩 페이지를 함께 만듭니다.',
       'lp.t1': '광고와 같은 이야기',
@@ -69,7 +69,9 @@
       'lp.s3': '셀러 모집 랜딩',
       'lp.s4': '워크스테이 예약 사이트',
       'lp.hint': '이름에 마우스를 올리면 해당 화면으로 바뀝니다',
-      'ops.label': '02 / Products · 03 채널 운영',
+      'lp.a1': '40Weeks 판매자 모집 랜딩', 'lp.a2': 'So what?! 게임 소개 랜딩', 'lp.a3': 'SOGD 셀러 모집 랜딩', 'lp.a4': 'Bricks 워크스테이 예약 사이트',
+      'ops.alt': '채널 운영 데스크 샘플 화면',
+      'ops.label': '<span class="lat-in">02 / Products ·</span> 03 채널 운영',
       'ops.title': '채널 운영, 이렇게 해 드립니다',
       'ops.lead': '영상 한 편으로 끝나지 않습니다. 채널을 열고, 매달 콘텐츠를 만들어 올리고, 숫자를 읽어 다음 달 계획에 반영하는 일까지 저희가 맡습니다.',
       'ops.t1': '채널 셋업',
@@ -89,9 +91,9 @@
       'hp.title': '가격은 자신있게 공개합니다',
       'hp.lead': '상품군별 대표 상품입니다. 모든 금액은 부가세 별도이며, 광고비(매체비)는 고객님 광고 계정에서 직접 결제하십니다.',
       'hp.all': '전체 가격표 보기',
-      'hp.pkg': 'Package · 묶음 상품',
+      'hp.pkg': '<span class="lat-in">Package ·</span> 묶음 상품',
       'price.d5': '저희 서비스 광고를 직접 만들고 집행하며 다듬은 공정입니다. 제작과 집행을 한 손에서 하니 소재 판정이 빠릅니다.',
-      'work.label': '02 / Products · 01 광고 영상',
+      'work.label': '<span class="lat-in">02 / Products ·</span> 01 광고 영상',
       'work.title': '지금까지 만든 광고',
       'work.f.all': '전체', 'work.f.40weeks': '40Weeks', 'work.f.loc': '8개 언어 현지화', 'work.f.sogd': 'SOGD', 'work.f.sowhat': 'So what?!', 'work.f.bricks': 'Bricks',
       'work.more': '유튜브에서 더 보기',
@@ -172,6 +174,8 @@
       'lp.s3': 'Seller recruitment landing',
       'lp.s4': 'Workstay booking site',
       'lp.hint': 'Hover a name to switch the page shown',
+      'lp.a1': '40Weeks seller recruitment landing', 'lp.a2': 'So what?! game introduction landing', 'lp.a3': 'SOGD seller recruitment landing', 'lp.a4': 'Bricks workstay booking site',
+      'ops.alt': 'Channel Operation Desk sample',
       'ops.label': '02 / Products · 03 Channel operation',
       'ops.title': 'How we run your channels',
       'ops.lead': 'It does not end with one video. We open the channels, make and publish content every month, read the numbers and feed them into next month’s plan.',
@@ -242,7 +246,7 @@
     var wide = !!item.wide;
     var tag = lang === 'ko' ? (item.tag_ko || item.lang_ko) : (item.tag_en || item.lang_en);
     if (item.story) { tag += ' · ' + t('work.story') + item.story; }
-    var corner = '<span class="shrink-0 font-label-sm text-label-sm text-paper/80 bg-primary/50 backdrop-blur-sm px-1.5 py-0.5">' + esc(item.dur) + '</span>';
+    var corner = '<span class="shrink-0 lat font-label-sm text-label-sm text-paper/80 bg-primary/50 backdrop-blur-sm px-1.5 py-0.5">' + esc(item.dur) + '</span>';
     var inner =
       '<span class="relative block ' + (wide ? 'reel__box--wide' : 'aspect-[9/16]') + ' overflow-hidden rounded-lg bg-primary/80 shadow-lg">' +
         '<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="' + esc(item.thumb) + '" alt=""' + (wide ? ' style="object-position:' + esc(item.pos || '50% 50%') + '" width="1280" height="720"' : ' width="540" height="960"') + ' loading="' + (reelNear ? 'eager' : 'lazy') + '" decoding="async">' +
@@ -252,7 +256,7 @@
         '</span>' +
         '<span class="absolute inset-0 flex items-center justify-center"><span class="play-btn">' + PLAY + '</span></span>' +
         '<span class="absolute bottom-2 left-2 right-2 md:bottom-3 md:left-3 md:right-3 text-left">' +
-          '<span class="block font-label-sm text-label-sm uppercase tracking-widest text-emerald-hl mb-0.5">' + esc(item.client) + '</span>' +
+          '<span class="block lat font-label-sm text-label-sm uppercase tracking-widest text-emerald-hl mb-0.5">' + esc(item.client) + '</span>' +
           '<span class="block font-serif text-lg md:text-headline-sm leading-tight md:leading-tight text-paper">' + esc(item.title) + '</span>' +
         '</span>' +
       '</span>';
@@ -476,7 +480,7 @@
       hostT: 'One year of hosting included', hostD: '{p} a year if bought separately — the first year is in the build price', offT: '20% off production', offB: 'Channel operation clients get 20% off ad video production', offC: 'Paid ads clients get 20% off ad video production' }
   };
   var BUNDLE = { A: [['A-4-8', 'A-4', 8], ['A-7', 'A-1', 4], ['A-3', 'A-1', 3]], B: [['B-1-3', 'B-1', 3]] };
-  var DATA = null, cur = 'A';
+  var DATA = null, cur = 'A', tabsKey = '';
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ko'; }
@@ -489,7 +493,7 @@
   function pct(r) { return num(Math.round(r * 1000) / 10); }
   function card(code, idx) {
     var l = lang(), t = TX[l], it = item(code); if (!it) { return ''; }
-    var rec = idx === 1, ev = !!(it.reg || it.reg_rate), ref = '<p class="pc-ref">&nbsp;</p>', price, sub = '';
+    var rec = idx === 1, ev = !!(it.reg || it.reg_rate), ref = '<p class="pc-ref is-blank">&nbsp;</p>', price, sub = '';
     if (it.rate) {
       if (it.reg_rate) { ref = '<p class="pc-ref"><s>' + t.base + ' ' + pct(it.reg_rate) + '%</s></p>'; }
       price = '<p class="pc-card__p">' + (l === 'ko' ? '<span>' + t.mediaOf + '</span>' : '') + '<b>' + pct(it.rate) + '</b><span>%' + (l === 'en' ? ' ' + t.mediaOf : '') + '</span>' +
@@ -503,9 +507,9 @@
     var facts = (it['meta_' + l] || '').split(' · ').filter(Boolean); if (!facts.length) { facts = [it['spec_' + l]].filter(Boolean); }
     return '<div class="pc-card' + (rec ? ' rec' : '') + '">' + (rec ? '<span class="pc-rec">' + t.rec + '</span>' : '') +
       '<span class="pc-card__k">' + esc(it['spec_' + l] || TAB[l][cur]) + '</span><h3 class="pc-card__n">' + esc(it[l]) + '</h3><p class="pc-card__d">' + esc(it['desc_' + l]) + '</p>' +
-      ref + price + '<p class="pc-ev">' + (ev ? t.evp + ' · ' + esc(DATA.event['until_' + l]) : '&nbsp;') + '</p><p class="pc-card__s">' + esc(sub) + '</p>' +
+      ref + price + '<p class="pc-ev' + (ev ? '' : ' is-blank') + '">' + (ev ? t.evp + ' · ' + esc(DATA.event['until_' + l]) : '&nbsp;') + '</p><p class="pc-card__s' + (sub ? '' : ' is-blank') + '">' + esc(sub) + '</p>' +
       '<ul>' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
-      '<a class="pc-card__go" href="request/?p=' + encodeURIComponent(code) + (it.live ? '&style=illustration' : '') + '">' + t.go + ' <span aria-hidden="true">↗</span></a></div>';
+      '<a class="pc-card__go" href="request/?p=' + encodeURIComponent(code) + (it.live ? '&style=illustration' : '') + '">' + t.go + ' <span class="ico-ar" aria-hidden="true"></span></a></div>';
   }
   function plain(a, b) { return '<div class="pc-save__row plain"><span class="pc-save__n">' + esc(a) + '</span><span class="pc-save__d">' + esc(b) + '</span></div>'; }
   function rows() {
@@ -529,17 +533,28 @@
     var after = (k.after || []).reduce(function (a, c) { return a + low(item(c)); }, 0);
     return '<div class="pc-card pc-pk' + (rec ? ' rec' : '') + '">' + (rec ? '<span class="pc-rec">' + t.rec + '</span>' : '') +
       '<span class="pc-card__k">' + esc(k['k_' + l]) + '</span><h3 class="pc-card__n">' + esc(k[l]) + '</h3><p class="pc-card__d">' + esc(k['desc_' + l]) + '</p>' +
-      (sum > k.price ? '<p class="pc-ref"><s>' + t.sum + ' ' + esc(txt(sum, l)) + '</s></p>' : '<p class="pc-ref">&nbsp;</p>') +
+      (sum > k.price ? '<p class="pc-ref"><s>' + t.sum + ' ' + esc(txt(sum, l)) + '</s></p>' : '<p class="pc-ref is-blank">&nbsp;</p>') +
       '<p class="pc-card__p">' + big(k.price, l) + (sum > k.price ? '<span class="pc-offg">' + esc(txt(sum - k.price, l)) + ' ' + t.save + '</span>' : '') + '<em>' + t.vat + '</em></p>' +
-      '<p class="pc-card__s">' + (after ? t.then + ' ' + esc(txt(after, l)) : '&nbsp;') + '</p>' +
+      '<p class="pc-card__s' + (after ? '' : ' is-blank') + '">' + (after ? t.then + ' ' + esc(txt(after, l)) : '&nbsp;') + '</p>' +
       '<ul>' + its.map(function (x) { return '<li>' + esc(x.label) + '<span>' + esc(txt(x.price, l)) + '</span></li>'; }).join('') + '</ul>' +
-      '<a class="pc-card__go" href="request/?p=' + encodeURIComponent(k.items.map(function (x) { return x.code; }).join(',')) + '">' + t.go + ' <span aria-hidden="true">↗</span></a></div>';
+      '<a class="pc-card__go" href="request/?p=' + encodeURIComponent(k.items.map(function (x) { return x.code; }).join(',')) + '">' + t.go + ' <span class="ico-ar" aria-hidden="true"></span></a></div>';
   }
   function render() {
     if (!DATA || !DATA.home) { return; }
     var l = lang(), order = (DATA.order || ['A', 'W', 'B', 'C']).filter(function (t) { return DATA.home[t]; });
     if (DATA.event) { $('pc-event').innerHTML = '<b>' + esc(DATA.event[l]) + '</b><span>' + esc(DATA.event['line_' + l]) + '</span>'; }
-    $('pc-tabs').innerHTML = order.map(function (t) { return '<button class="pc-tab" type="button" role="tab" data-t="' + t + '" aria-selected="' + (t === cur) + '">' + esc(TAB[l][t]) + '</button>'; }).join('');
+    var tabs = $('pc-tabs'), key = l + '|' + order.join('');
+    if (key !== tabsKey) {
+      tabsKey = key;
+      tabs.setAttribute('aria-label', l === 'en' ? 'Product lines' : '상품군');
+      tabs.innerHTML = order.map(function (t) { return '<button class="pc-tab" type="button" role="tab" id="pc-tab-' + t + '" aria-controls="pc-cards" data-t="' + t + '">' + esc(TAB[l][t]) + '</button>'; }).join('');
+    }
+    [].forEach.call(tabs.children, function (b) {
+      var on = b.getAttribute('data-t') === cur;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    $('pc-cards').setAttribute('aria-labelledby', 'pc-tab-' + cur);
     $('pc-cards').innerHTML = DATA.home[cur].map(card).join('');
     $('pc-save').innerHTML = rows();
     $('pc-pkgs').innerHTML = (DATA.packages || []).map(pkg).join('');
@@ -548,6 +563,13 @@
   function start() {
     var sec = $('pricing'); if (!sec || !$('pc-cards')) { return; }
     $('pc-tabs').addEventListener('click', function (e) { var b = e.target.closest('.pc-tab'); if (b) { cur = b.getAttribute('data-t'); render(); } });
+    $('pc-tabs').addEventListener('keydown', function (e) {
+      var k = e.key, list = [].slice.call(this.children), i = list.indexOf(document.activeElement);
+      if (i < 0 || ['ArrowRight', 'ArrowLeft', 'Home', 'End'].indexOf(k) < 0) { return; }
+      e.preventDefault();
+      var n = k === 'Home' ? 0 : k === 'End' ? list.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + list.length) % list.length;
+      cur = list[n].getAttribute('data-t'); render(); list[n].focus();
+    });
     fetch(sec.getAttribute('data-pricing'), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; render(); }).catch(function () { /* the link to the full price list stays */ });
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
