@@ -25,12 +25,13 @@
   var BASE = ((document.currentScript && document.currentScript.src) || '').replace(/assets\/js\/doctor\.js.*$/, '');
   var HISTORY = [], BUSY = false, root, log, input, built = false;
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ko'; }
-  // On a landing page (/start/?i=<industry>&src=<campaign>) the request link keeps both marks; elsewhere it adds nothing.
+  // On a landing page (/start/?i=<industry>&src=<campaign>, or a short address such as /academy/ that presets both)
+  // the request link keeps both marks; elsewhere it adds nothing.
   function carry() {
     try {
-      var p = new URLSearchParams(location.search), out = [];
+      var p = new URLSearchParams(location.search), preset = window.DRS_PRESET || {}, out = [];
       ['i', 'src'].forEach(function (k) {
-        var v = (p.get(k) || '').replace(/[^A-Za-z0-9_.\-]/g, '').slice(0, 64);
+        var v = (p.get(k) || (typeof preset[k] === 'string' ? preset[k] : '') || '').replace(/[^A-Za-z0-9_.\-]/g, '').slice(0, 64);
         if (v) { out.push(k + '=' + encodeURIComponent(v)); }
       });
       return out.length ? '?' + out.join('&') : '';

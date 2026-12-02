@@ -40,7 +40,9 @@ Request form query parameters (used by `/start/` and `/pricing/` links): `p=A-1,
 | `assets/work/` | Vertical thumbnails (webp) and `work.json` |
 | `assets/img/` | Favicons and the share image (`og.jpg`, 1200x630) |
 | `tools/build_work.py` | Regenerates thumbnails and the work list from the upload package, then runs `version_assets.py` |
-| `tools/version_assets.py` | Stamps `?v=<content hash>` on every CSS / JS / data reference in all pages |
+| `tools/version_assets.py` | Stamps `?v=<content hash>` on every CSS / JS / data reference in all pages, then rebuilds the short landing addresses |
+| `tools/build_landing_paths.py` | Builds the short landing addresses (`/academy/` ...) as copies of `start/index.html` with the industry and campaign mark preset |
+| `academy/` | Built copy of the landing page for academies (`https://drstudio.site/academy`). Do not edit by hand |
 
 ## Updating
 
@@ -52,6 +54,10 @@ Request form query parameters (used by `/start/` and `/pricing/` links): `p=A-1,
   `node "C:\dev\beurs-platform\node_modules\tailwindcss\lib\cli.js" -c tailwind.config.js -i src/input.css -o assets/css/site.css --minify`
   (or `npx tailwindcss@3 ...` with the same arguments), then `python tools/version_assets.py`.
 - Home label rules (2026-12-01): `body.home` scopes them. Hangul labels get no tracking and at least 12px; a Latin-only label keeps its tracking with class `lat`, and the Latin part of a mixed label is wrapped in `<span class="lat-in">`. Links use `.btn` / `.tlink`, arrows are `<span class="ico-ar">` (add `ico-ar--down` for a jump inside the page), not the arrow glyph.
+- Short landing addresses: `https://drstudio.site/academy` shows the same page as `/start/?i=academy&src=ok`. The folder is built from
+  `start/index.html` by `tools/build_landing_paths.py` (list `LANDINGS`: folder, industry key, campaign mark), with its own link-preview text
+  from `assets/data/industries.json`. After editing `start/index.html` or that JSON run `python tools/version_assets.py` and commit the folder too.
+  The longer address keeps working, and a value in the address wins over the preset.
 - Cache busting: GitHub Pages lets browsers cache files for 10 minutes. After changing any CSS / JS / JSON file run `python tools/version_assets.py`
   so the pages point at the new `?v=` hash. Classes built in JS strings must be complete literal class names so Tailwind can find them.
 - Local preview: `python -m http.server 8791 --bind 127.0.0.1` in this folder, then open http://127.0.0.1:8791/ (the YouTube player and the JSON

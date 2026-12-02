@@ -4,8 +4,9 @@ GitHub Pages lets browsers cache assets for 10 minutes, so each reference carrie
 the URL changes only when the file really changed. Covers attributes like href / src / data-pricing / data-industries
 whose value is assets/css|js|data/... (with or without a leading ../).
 
-Run after editing any CSS, JS or JSON file:   python tools/version_assets.py
+Run after editing any CSS, JS or JSON file, or start/index.html:   python tools/version_assets.py
 (tools/build_work.py also calls this at the end.)
+It ends by rebuilding the short landing addresses (tools/build_landing_paths.py), which are copies of start/index.html.
 """
 import hashlib
 import os
@@ -43,6 +44,9 @@ def stamp_all(verbose=True):
             open(path, 'w', encoding='utf-8', newline='').write(new)
         if verbose:
             print('%-20s %d refs%s' % (page, len(seen), '' if new != html else ' (unchanged)'))
+    # The short landing addresses (/academy/ ...) are copies of start/index.html: rebuild them from the freshly stamped page.
+    import build_landing_paths
+    build_landing_paths.build_all(verbose=verbose)
 
 
 if __name__ == '__main__':

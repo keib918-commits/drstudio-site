@@ -46,8 +46,14 @@
     function p(x) { return (x < 10 ? '0' : '') + x; }
     return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
+  // A short landing address (for example /academy/) presets its marks in the page: window.DRS_PRESET = { i: 'academy', src: 'ok' }.
+  // A value in the address itself still wins.
   function qs(name) {
-    try { return new URLSearchParams(window.location.search).get(name) || ''; } catch (e) { return ''; }
+    var v = '';
+    try { v = new URLSearchParams(window.location.search).get(name) || ''; } catch (e) { v = ''; }
+    if (v) { return v; }
+    var preset = window.DRS_PRESET;
+    return preset && typeof preset[name] === 'string' ? preset[name] : '';
   }
 
   // Resolves with the parsed JSON. Rejects with Error('timeout' | 'network' | 'parse').
