@@ -25,6 +25,17 @@
   var BASE = ((document.currentScript && document.currentScript.src) || '').replace(/assets\/js\/doctor\.js.*$/, '');
   var HISTORY = [], BUSY = false, root, log, input, built = false;
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ko'; }
+  // On a landing page (/start/?i=<industry>&src=<campaign>) the request link keeps both marks; elsewhere it adds nothing.
+  function carry() {
+    try {
+      var p = new URLSearchParams(location.search), out = [];
+      ['i', 'src'].forEach(function (k) {
+        var v = (p.get(k) || '').replace(/[^A-Za-z0-9_.\-]/g, '').slice(0, 64);
+        if (v) { out.push(k + '=' + encodeURIComponent(v)); }
+      });
+      return out.length ? '?' + out.join('&') : '';
+    } catch (e) { return ''; }
+  }
   function t(k) { return T[lang()][k]; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
 
@@ -62,7 +73,7 @@
     form.appendChild(input); form.appendChild(send);
     form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
     var foot = el('p', 'dr-fine', t('fine') + ' ');
-    var a = el('a', '', t('form')); a.href = BASE + 'request/';
+    var a = el('a', '', t('form')); a.href = BASE + 'request/' + carry();
     foot.appendChild(a);
     panel.appendChild(head); panel.appendChild(log); panel.appendChild(form); panel.appendChild(foot);
     root.appendChild(panel);
